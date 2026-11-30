@@ -888,8 +888,8 @@
 
       // Configuración de contacto
       // Se puede sobrescribir mediante window.CAMPUS_PYMES_CONFIG.WHATSAPP_PHONE en el entorno
-      // Formato: 54940634799 (código país + código área + número sin 15 ni símbolos)
-      const DEFAULT_PHONE = "54940634799";
+      // Formato: 5491131915953 (código país 54 + móvil 9 + área 11 + número 31915953)
+      const DEFAULT_PHONE = "5491131915953";
       const configPhone = (window.CAMPUS_PYMES_CONFIG && window.CAMPUS_PYMES_CONFIG.WHATSAPP_PHONE) || DEFAULT_PHONE;
 
       // Elementos del DOM
@@ -999,7 +999,7 @@
           "• WhatsApp de contacto: " + whatsappVal + "\n\n" +
           "¿Qué días y horarios tienen disponibles para coordinar la videollamada de diagnóstico? ¡Muchas gracias!";
 
-        // Generar la URL de WhatsApp (https://wa.me/54940634799?text=...)
+        // Generar la URL de WhatsApp (https://wa.me/5491131915953?text=...)
         const cleanPhone = configPhone.replace(/[^0-9X]/g, "");
         const waUrl = "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(mensaje);
 

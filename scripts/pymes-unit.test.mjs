@@ -84,7 +84,7 @@ test('pymes/index.html: Generador de URL y mensaje de WhatsApp con número ofici
   const html = fs.readFileSync(pymesPath, 'utf-8');
 
   // Verificar número configurado
-  assert.ok(html.includes('54940634799'), 'Número 54940634799 configurado para WhatsApp');
+  assert.ok(html.includes('5491131915953'), 'Número 5491131915953 configurado para WhatsApp');
   assert.ok(html.includes('https://wa.me/'), 'Redirige a wa.me');
 
   // Prueba de formato de mensaje
@@ -98,7 +98,7 @@ test('pymes/index.html: Generador de URL y mensaje de WhatsApp con número ofici
   const expectedTaskSnippet = encodeURIComponent('Atención de consultas');
   const expectedWa = encodeURIComponent('1145678910');
 
-  const waUrl = `https://wa.me/54940634799?text=${encodeURIComponent(
+  const waUrl = `https://wa.me/5491131915953?text=${encodeURIComponent(
     `¡Hola! Quiero coordinar la entrevista de 10 minutos para automatizar mi comercio o PyME con Inteligencia Artificial.\n\n` +
     `• Nombre y Comercio / PyME: ${testData.nombreComercio}\n` +
     `• Tarea que hoy más tiempo me lleva: ${testData.tarea}\n` +
