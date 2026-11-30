@@ -371,7 +371,10 @@
           <div class="brand-mark">CI</div>
           <div>Campus<small>Estudiante</small></div>
         </div>
-        <div class="login-contact">✉ soporte@campus-ingenieria.demo</div>
+        <div class="login-contact">
+          <a href="pymes/" class="btn-pymes-link-header" id="login-pymes-link">Comercios y PyMEs</a>
+          <span>✉ soporte@campus-ingenieria.demo</span>
+        </div>
       </header>
       <main class="login-main">
         <h1>Campus · Estudiante</h1>
@@ -392,6 +395,10 @@
                 </div>
                 <button class="btn-primary" id="btn-setup">Configurar mi estudio</button>`
           }
+        </div>
+        <div class="pymes-card-callout">
+          <span>¿Tenés un comercio o PyME?</span>
+          <a href="pymes/" class="btn-pymes-cta-main" id="callout-pymes-link">Comercios y PyMEs · Automatizá con IA →</a>
         </div>
       </main>
       <footer class="login-footer">
@@ -450,6 +457,7 @@
           ${renderToolsToolbar()}
         </div>
         <div class="top-links">
+          <a href="pymes/" class="topbar-pymes-link" id="topbar-pymes-link">Comercios y PyMEs</a>
           <span>Centro de ayuda</span>
           <span>Servicios para estudiantes</span>
           <span>Mentorías</span>

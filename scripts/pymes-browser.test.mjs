@@ -22,6 +22,13 @@ let browser;
 
 before(async () => {
   server = http.createServer((req, res) => {
+    // Manejo de endpoint de prueba de lead
+    if (req.url.startsWith('/api/pymes/lead')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, leadId: 'lead_test_123' }));
+      return;
+    }
+
     const urlPath = decodeURIComponent(req.url.split('?')[0]);
     let filePath = path.join(ROOT, urlPath === '/' ? 'index.html' : urlPath);
 
@@ -58,6 +65,33 @@ before(async () => {
 after(async () => {
   if (browser) await browser.close();
   if (server) await new Promise((resolve) => server.close(resolve));
+});
+
+test('index.html: navegación superior y landing principal muestran botón visible "Comercios y PyMEs"', async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+
+  await page.goto(`${base}/index.html`, { waitUntil: 'load' });
+
+  // Botón visible en la navegación superior
+  const pymesBtn = page.locator('#nav-btn-pymes');
+  await pymesBtn.waitFor({ state: 'visible', timeout: 5000 });
+  const btnText = await pymesBtn.textContent();
+  assert.match(btnText, /Comercios y PyMEs/);
+
+  const href = await pymesBtn.getAttribute('href');
+  assert.equal(href, 'pymes/');
+
+  // Clic en el botón navega a /pymes/
+  await Promise.all([
+    page.waitForURL('**/pymes/'),
+    pymesBtn.click(),
+  ]);
+
+  const pymesTitle = await page.locator('h1.hero-title').textContent();
+  assert.match(pymesTitle, /Automatizá tareas repetitivas de tu comercio o PyME con Inteligencia Artificial/);
+
+  await context.close();
 });
 
 test('/pymes/ carga limpiamente en móvil (390px) sin errores de consola ni login', async () => {
@@ -97,22 +131,26 @@ test('/pymes/ carga limpiamente en móvil (390px) sin errores de consola ni logi
   await context.close();
 });
 
-test('/pymes/ formulario interactivo: validación de campos obligatorios y apertura condicional de "Otra"', async () => {
+test('/pymes/ formulario interactivo: validación de los 5 campos obligatorios y apertura condicional de "Otra"', async () => {
   const context = await browser.newContext({ viewport: { width: 414, height: 896 } });
   const page = await context.newPage();
 
   await page.goto(`${base}/pymes/`, { waitUntil: 'load' });
 
-  // 1. Envío vacío -> debe marcar errores
+  // 1. Envío vacío -> debe marcar errores en todos los campos obligatorios
   await page.locator('#btn-submit').click();
 
-  const isNombreInvalid = await page.locator('#input-nombre-comercio').evaluate((el) => el.classList.contains('is-invalid'));
+  const isNombreInvalid = await page.locator('#input-nombre').evaluate((el) => el.classList.contains('is-invalid'));
+  const isComercioInvalid = await page.locator('#input-comercio').evaluate((el) => el.classList.contains('is-invalid'));
   const isTareaInvalid = await page.locator('#input-tarea').evaluate((el) => el.classList.contains('is-invalid'));
   const isWaInvalid = await page.locator('#input-whatsapp').evaluate((el) => el.classList.contains('is-invalid'));
+  const isFranjaInvalid = await page.locator('#input-franja').evaluate((el) => el.classList.contains('is-invalid'));
 
   assert.ok(isNombreInvalid, 'Nombre marcado como inválido');
+  assert.ok(isComercioInvalid, 'Comercio marcado como inválido');
   assert.ok(isTareaInvalid, 'Tarea marcada como inválida');
   assert.ok(isWaInvalid, 'WhatsApp marcado como inválido');
+  assert.ok(isFranjaInvalid, 'Franja horaria marcada como inválida');
 
   // 2. Probar selección de "Otra" -> muestra el campo adicional
   const otraBoxHiddenBefore = await page.locator('#box-otra-tarea').evaluate((el) => el.style.display === 'none');
@@ -130,33 +168,63 @@ test('/pymes/ formulario interactivo: validación de campos obligatorios y apert
   await context.close();
 });
 
-test('/pymes/ genera la URL de WhatsApp correcta y activa redirección al enviar', async () => {
+test('/pymes/ envío completo: guarda lead, oculta form, muestra tarjeta de confirmación y botón secundario WhatsApp', async () => {
   const context = await browser.newContext({ viewport: { width: 1200, height: 800 } });
   const page = await context.newPage();
 
-  // Interceptar la petición de wa.me para que no intente conexión a internet
-  await page.route('https://wa.me/**', (route) => {
-    route.abort();
-  });
-
   await page.goto(`${base}/pymes/`, { waitUntil: 'load' });
 
-  // Completar los 3 campos obligatorios
-  await page.locator('#input-nombre-comercio').fill('Gonzalo R. - Pinturería Central');
+  // Completar los 5 campos obligatorios
+  await page.locator('#input-nombre').fill('Gonzalo Rossi');
+  await page.locator('#input-comercio').fill('Pinturería Central - Venta minorista');
   await page.locator('#input-tarea').selectOption('Facturación');
-  await page.locator('#input-whatsapp').fill('11 9876-5432');
+  await page.locator('#input-whatsapp').fill('11 3191-5953');
+  await page.locator('#input-franja').selectOption('Tarde 14-19 hs');
 
-  const [request] = await Promise.all([
-    page.waitForRequest((req) => req.url().includes('wa.me')),
-    page.locator('#btn-submit').click(),
-  ]);
+  // Enviar formulario
+  await page.locator('#btn-submit').click();
 
-  const targetUrl = request.url();
+  // 1. Formulario original debe quedar oculto
+  const formVisible = await page.locator('#pymes-form').evaluate((el) => el.style.display !== 'none');
+  assert.equal(formVisible, false, 'El formulario original se oculta');
+
+  // 2. Tarjeta de confirmación debe mostrarse inmediatamente
+  const confirmCard = page.locator('#confirmation-card');
+  await confirmCard.waitFor({ state: 'visible', timeout: 5000 });
+
+  const confirmTitle = await page.locator('#confirmation-card h3').textContent();
+  assert.match(confirmTitle, /¡Listo! Recibimos tus datos\. Te contactamos por WhatsApp en la franja horaria que elegiste/);
+
+  // 3. Resumen de datos completados
+  assert.equal(await page.locator('#summary-nombre').textContent(), 'Gonzalo Rossi');
+  assert.equal(await page.locator('#summary-comercio').textContent(), 'Pinturería Central - Venta minorista');
+  assert.equal(await page.locator('#summary-tarea').textContent(), 'Facturación');
+  assert.equal(await page.locator('#summary-whatsapp').textContent(), '11 3191-5953');
+  assert.equal(await page.locator('#summary-franja').textContent(), 'Tarde 14-19 hs');
+
+  // 4. Botón secundario opcional para WhatsApp con datos prellenados
+  const waBtn = page.locator('#whatsapp-instant-link');
+  const targetUrl = await waBtn.getAttribute('href');
   assert.ok(targetUrl.startsWith('https://wa.me/5491131915953?text='), 'Enlace a wa.me con número 5491131915953');
-  assert.ok(targetUrl.includes(encodeURIComponent('Gonzalo R. - Pinturería Central')), 'Mensaje incluye nombre y comercio');
-  assert.ok(targetUrl.includes(encodeURIComponent('Facturación')), 'Mensaje incluye la tarea seleccionada');
-  assert.ok(targetUrl.includes(encodeURIComponent('11 9876-5432')), 'Mensaje incluye el WhatsApp de contacto');
-  assert.ok(targetUrl.includes(encodeURIComponent('10 minutos')), 'Mensaje menciona entrevista de 10 minutos');
+  assert.ok(targetUrl.includes(encodeURIComponent('Gonzalo Rossi')), 'Mensaje incluye nombre');
+  assert.ok(targetUrl.includes(encodeURIComponent('Pinturería Central - Venta minorista')), 'Mensaje incluye comercio');
+  assert.ok(targetUrl.includes(encodeURIComponent('Facturación')), 'Mensaje incluye tarea');
+  assert.ok(targetUrl.includes(encodeURIComponent('11 3191-5953')), 'Mensaje incluye WhatsApp');
+  assert.ok(targetUrl.includes(encodeURIComponent('Tarde 14-19 hs')), 'Mensaje incluye franja');
+
+  // 5. Verificar respaldo en localStorage
+  const savedLeads = await page.evaluate(() => {
+    return JSON.parse(localStorage.getItem('campus_pymes_leads') || '[]');
+  });
+  assert.ok(Array.isArray(savedLeads), 'Leads guardados como array');
+  assert.equal(savedLeads.length, 1, '1 lead guardado en localStorage');
+  assert.equal(savedLeads[0].nombre, 'Gonzalo Rossi');
+  assert.equal(savedLeads[0].tarea, 'Facturación');
+
+  // 6. Botón de modificar vuelve a mostrar el formulario
+  await page.locator('#btn-nuevo-envio').click();
+  const formVisibleAgain = await page.locator('#pymes-form').evaluate((el) => el.style.display !== 'none');
+  assert.equal(formVisibleAgain, true, 'Formulario visible nuevamente al hacer clic en modificar');
 
   await context.close();
 });
