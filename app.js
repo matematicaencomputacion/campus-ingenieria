@@ -256,6 +256,10 @@
       return;
     }
     const parts = raw.split("/");
+    if (parts[0] === "pymes") {
+      window.location.href = "pymes/";
+      return;
+    }
     if (parts[0] === "settings") {
       state.view = "settings";
       state.settingsSection = parts[1] || "estudio";

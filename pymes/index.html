@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatizá tareas de tu comercio o PyME con Inteligencia Artificial · Campus</title>
+  <meta name="description" content="Entrenamiento práctico paso a paso con docentes especializados y soluciones llave en mano para ahorrar tiempo en atención de consultas, stock, facturación y publicaciones." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../resources/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="256x256" href="../resources/favicon.png" />
+  <link rel="apple-touch-icon" href="../resources/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    /* Estilos específicos y mobile-first para la landing pública /pymes */
+    :root {
+      --container-max: 1040px;
+      --form-max: 560px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header de navegación */
+    .pymes-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .pymes-header-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-link:hover .brand-mark {
+      filter: brightness(1.05);
+    }
+
+    .pymes-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-btn-link {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn-link:hover {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .nav-cta-btn {
+      background: var(--blue);
+      color: var(--white) !important;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    /* Layout principal */
+    .pymes-main {
+      width: 100%;
+    }
+
+    .section-container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 36px 0 28px;
+      text-align: center;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      line-height: 1.25;
+      font-weight: 800;
+      margin: 0 auto 16px;
+      max-width: 820px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0 auto 28px;
+      max-width: 740px;
+    }
+
+    /* Barra de beneficios rápidos */
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .hero-badge-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(22, 40, 80, 0.04);
+    }
+
+    .hero-badge-item .icon {
+      font-size: 1rem;
+    }
+
+    /* Card del Formulario Interactivo */
+    .form-wrapper {
+      max-width: var(--form-max);
+      margin: 0 auto 48px;
+    }
+
+    .pymes-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 18px rgba(22, 40, 80, 0.07);
+      text-align: left;
+    }
+
+    .form-header {
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .form-header h2 {
+      font-size: 1.3rem;
+      margin: 0 0 6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .form-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .pymes-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-field label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .form-field label .req {
+      color: #dc2626;
+      margin-left: 2px;
+    }
+
+    .form-input {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--white);
+      box-sizing: border-box;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+
+    .form-input.is-invalid {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .field-error {
+      font-size: 0.8rem;
+      color: #dc2626;
+      display: none;
+      font-weight: 500;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    .otra-tarea-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border-radius: 8px;
+      border: 1px dashed var(--line);
+    }
+
+    .btn-whatsapp-submit {
+      width: 100%;
+      background: #25d366;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 15px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(34, 197, 94, 0.28);
+      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-whatsapp-submit:hover {
+      filter: brightness(1.04);
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.36);
+    }
+
+    .btn-whatsapp-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-whatsapp-submit svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .form-security-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Estado de éxito / redirección */
+    .redirect-feedback {
+      display: none;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .redirect-feedback.active {
+      display: block;
+    }
+
+    .redirect-feedback p {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .redirect-fallback-link {
+      display: inline-block;
+      color: var(--blue);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: underline;
+    }
+
+    /* Sección Cómo funciona */
+    .how-section {
+      padding: 44px 0 54px;
+      border-top: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .section-header p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 600px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .step-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .step-card:hover {
+      border-color: var(--blue-mid);
+      box-shadow: 0 4px 14px rgba(22, 40, 80, 0.06);
+    }
+
+    .step-number-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .step-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Sección Tareas que automatizamos */
+    .tasks-section {
+      padding: 44px 0 54px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .task-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .task-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .task-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .task-card h4 {
+      font-size: 1rem;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .task-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* CTA final */
+    .bottom-cta {
+      padding: 44px 0 50px;
+      background: linear-gradient(180deg, var(--white) 0%, var(--blue-soft) 100%);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .bottom-cta h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    .bottom-cta p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-scroll-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-scroll-cta:hover {
+      background: var(--blue-dark);
+    }
+
+    /* Footer */
+    .pymes-footer {
+      background: #111;
+      color: #888;
+      padding: 24px 16px;
+      font-size: 0.84rem;
+    }
+
+    .pymes-footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .footer-links a {
+      color: #bbb;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    /* Desktop y tablet media queries */
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: 56px 0 40px;
+      }
+
+      .hero-title {
+        font-size: 2.45rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.15rem;
+      }
+
+      .pymes-card {
+        padding: 32px;
+      }
+
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .tasks-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .pymes-footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Superior -->
+  <header class="pymes-header">
+    <div class="pymes-header-inner">
+      <a href="../" class="brand-link" title="Ir al inicio de Campus Ingeniería">
+        <div class="brand-mark">CI</div>
+        <div>Campus<small style="display:block;font-size:0.7rem;color:var(--muted);font-weight:500;">PyMEs · Automatización IA</small></div>
+      </a>
+      <div class="pymes-nav-actions">
+        <a href="#entrenamiento" class="nav-btn-link">Cómo funciona</a>
+        <a href="#contacto" class="nav-cta-btn">Diagnóstico 10 min</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pymes-main">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="section-container">
+        <div class="hero-chip">
+          <span>⚡</span>
+          <span>Solución práctica y llave en mano para tu negocio</span>
+        </div>
+        <h1 class="hero-title">
+          Automatizá tareas repetitivas de tu comercio o PyME con Inteligencia Artificial
+        </h1>
+        <p class="hero-subtitle">
+          Entrenamiento práctico paso a paso con docentes especializados y soluciones llave en mano para ahorrar tiempo en atención de consultas, stock, facturación y publicaciones.
+        </p>
+
+        <!-- Highlights rápidos -->
+        <div class="hero-badges">
+          <div class="hero-badge-item">
+            <span class="icon">⏱️</span>
+            <span>Diagnóstico ágil en 10 min</span>
+          </div>
+          <div class="hero-badge-item">
+            <span class="icon">👨‍🏫</span>
+            <span>Docente experto a tu lado</span>
+          </div>
+          <div class="hero-badge-item">
+            <span class="icon">🚀</span>
+            <span>Sin conocimientos previos de código</span>
+          </div>
+        </div>
+
+        <!-- Formulario Interactivo -->
+        <div class="form-wrapper" id="contacto">
+          <div class="pymes-card">
+            <div class="form-header">
+              <h2>Coordiná tu entrevista de 10 minutos</h2>
+              <p>Completá estos 3 datos y abrimos WhatsApp con tu mensaje prellenado listo para enviar.</p>
+            </div>
+
+            <form id="pymes-form" class="pymes-form" novalidate>
+              <!-- Campo 1: Nombre y nombre del comercio / PyME -->
+              <div class="form-field">
+                <label for="input-nombre-comercio">
+                  Nombre y nombre del comercio / PyME <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-nombre-comercio"
+                  name="nombreComercio"
+                  class="form-input"
+                  placeholder="Ej: Marcelo Gómez - Ferretería Rivadavia"
+                  required
+                  autocomplete="name"
+                />
+                <span class="field-error" id="error-nombre">Por favor ingresá tu nombre y el de tu comercio o PyME.</span>
+              </div>
+
+              <!-- Campo 2: Selector de Tarea -->
+              <div class="form-field">
+                <label for="input-tarea">
+                  Tarea que hoy te lleva más horas <span class="req">*</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="input-tarea" name="tarea" class="form-input" required>
+                    <option value="" disabled selected>Seleccioná la tarea que más te frena...</option>
+                    <option value="Atención de consultas">Atención de consultas (WhatsApp, redes, preguntas frecuentes)</option>
+                    <option value="Control de stock">Control de stock (ingreso, recuento, listas de precios)</option>
+                    <option value="Facturación">Facturación (comprobantes, remitos, conciliación)</option>
+                    <option value="Publicaciones y redes">Publicaciones y redes (diseño, catálogos, posteos)</option>
+                    <option value="Otra">Otra (especificar)</option>
+                  </select>
+                </div>
+                <span class="field-error" id="error-tarea">Por favor seleccioná qué tarea te insume más horas hoy.</span>
+
+                <!-- Campo condicional para "Otra" -->
+                <div id="box-otra-tarea" class="otra-tarea-box" style="display: none;">
+                  <label for="input-otra-tarea" style="font-size:0.85rem;color:var(--muted);display:block;margin-bottom:4px;">
+                    ¿Cuál es esa tarea que querés automatizar?
+                  </label>
+                  <input
+                    type="text"
+                    id="input-otra-tarea"
+                    name="otraTarea"
+                    class="form-input"
+                    placeholder="Ej. Carga de pedidos de proveedores por mail"
+                  />
+                </div>
+              </div>
+
+              <!-- Campo 3: WhatsApp de contacto -->
+              <div class="form-field">
+                <label for="input-whatsapp">
+                  WhatsApp de contacto <span class="req">*</span>
+                </label>
+                <input
+                  type="tel"
+                  id="input-whatsapp"
+                  name="whatsapp"
+                  class="form-input"
+                  placeholder="Ej: 11 3456-7890 o +54 9 11 3456-7890"
+                  required
+                  autocomplete="tel"
+                />
+                <span class="field-hint">Te contactaremos por este medio para coordinar el día y horario que prefieras.</span>
+                <span class="field-error" id="error-whatsapp">Ingresá un número de WhatsApp válido para que podamos contactarte.</span>
+              </div>
+
+              <!-- Botón de Envío / Redirección a WhatsApp -->
+              <button type="submit" id="btn-submit" class="btn-whatsapp-submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.33 7.34 9.09 7.41 8.89 7.63C8.69 7.85 8.13 8.37 8.13 9.43C8.13 10.49 8.9 11.51 9.01 11.66C9.12 11.81 10.5 13.93 12.63 14.85C13.13 15.07 13.53 15.21 13.84 15.31C14.36 15.48 14.83 15.45 15.2 15.4C15.62 15.34 16.48 14.88 16.66 14.37C16.84 13.86 16.84 13.42 16.79 13.33C16.73 13.24 16.58 13.19 16.36 13.08C16.14 12.97 15.06 12.44 14.86 12.37C14.66 12.3 14.51 12.26 14.36 12.48C14.21 12.7 13.79 13.22 13.66 13.37C13.54 13.51 13.41 13.53 13.19 13.42C12.97 13.31 12.04 12.98 10.94 12C10.08 11.24 9.5 10.3 9.39 10.08C9.28 9.86 9.38 9.74 9.49 9.63C9.59 9.53 9.71 9.37 9.83 9.24C9.94 9.11 9.98 9.02 10.05 8.87C10.13 8.73 10.09 8.6 10.03 8.49C9.98 8.38 9.53 7.28 9.53 7.34Z" />
+                </svg>
+                <span>Coordinar entrevista de 10 min por WhatsApp</span>
+              </button>
+
+              <div class="form-security-note">
+                <span>🔒</span>
+                <span>Sin costo ni compromiso · Conversación confidencial sobre tu operación</span>
+              </div>
+
+              <!-- Mensaje alternativo si el navegador bloquea la redirección directa -->
+              <div id="redirect-fallback" class="redirect-feedback">
+                <p>✓ ¡Datos listos! Redirigiendo a WhatsApp...</p>
+                <a id="whatsapp-direct-link" href="#" class="redirect-fallback-link" target="_blank" rel="noopener noreferrer">
+                  Hacé clic acá si no se abre WhatsApp automáticamente
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Cómo funciona el entrenamiento -->
+    <section class="how-section" id="entrenamiento">
+      <div class="section-container">
+        <div class="section-header">
+          <h2>Cómo funciona el entrenamiento</h2>
+          <p>Un recorrido directo al resultado, diseñado para comercios y PyMEs que necesitan ganar tiempo sin enredarse en tecnicismos.</p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Paso 1 -->
+          <div class="step-card">
+            <div class="step-number-wrap">
+              <div class="step-badge">1</div>
+              <span class="step-tag">Paso Inicial</span>
+            </div>
+            <h3>Diagnóstico de 10 min de tu operación actual</h3>
+            <p>
+              Revisamos juntos cómo atendés consultas, registrás ventas o administrás el stock hoy. Detectamos exactamente qué tareas repetitivas te roban más horas y definimos la solución de IA más rentable para aplicar.
+            </p>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="step-card">
+            <div class="step-number-wrap">
+              <div class="step-badge">2</div>
+              <span class="step-tag">Acompañamiento</span>
+            </div>
+            <h3>Implementación guiada paso a paso con docente especializado</h3>
+            <p>
+              Un docente experto trabaja con vos de forma práctica y personalizada. Configuramos las automatizaciones sobre tus herramientas reales (WhatsApp, planillas, correo o facturación) y te enseñamos a gestionarlas fácilmente.
+            </p>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="step-card">
+            <div class="step-number-wrap">
+              <div class="step-badge">3</div>
+              <span class="step-tag">Resultado</span>
+            </div>
+            <h3>Solución funcionando en tu negocio para que ganes tiempo para vender y crecer</h3>
+            <p>
+              La automatización queda operativa en tu día a día desde la primera semana. Vos y tu equipo ahorran horas operativas de trabajo manual y recuperan el foco en vender, atender mejor y hacer crecer tu comercio o PyME.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Ejemplos de Automatizaciones -->
+    <section class="tasks-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2>Soluciones concretas según la necesidad de tu PyME</h2>
+          <p>Herramientas prácticas que implementamos a tu medida para resolver las tareas que más tiempo te quitan.</p>
+        </div>
+
+        <div class="tasks-grid">
+          <div class="task-card">
+            <div class="task-card-head">
+              <div class="task-icon">💬</div>
+              <h4>Atención de consultas y cotizaciones</h4>
+            </div>
+            <p>Respuestas automáticas inteligentes 24/7 en WhatsApp con listas de precios, catálogo y preguntas frecuentes, derivando solo las ventas listas para cerrar.</p>
+          </div>
+
+          <div class="task-card">
+            <div class="task-card-head">
+              <div class="task-icon">📦</div>
+              <h4>Control de stock y proveedores</h4>
+            </div>
+            <p>Lectura de remitos o fotos de mercadería con IA para actualizar planillas de existencias y emitir alertas inmediatas ante faltantes de productos clave.</p>
+          </div>
+
+          <div class="task-card">
+            <div class="task-card-head">
+              <div class="task-icon">📑</div>
+              <h4>Facturación y administración</h4>
+            </div>
+            <p>Extracción automática de datos de comprobantes y recibos, conciliación con ventas y emisión rápida sin errores manuales de tipeo.</p>
+          </div>
+
+          <div class="task-card">
+            <div class="task-card-head">
+              <div class="task-icon">📱</div>
+              <h4>Publicaciones, catálogos y redes</h4>
+            </div>
+            <p>Generación ágil de descripciones atractivas de productos, fotos listas para publicar y programación del calendario semanal en pocos minutos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Call To Action -->
+    <section class="bottom-cta">
+      <div class="section-container">
+        <h3>¿Querés saber cuánto tiempo podés ahorrar en tu negocio?</h3>
+        <p>Agendá hoy una videollamada corta de 10 minutos. Es sin costo, sin compromiso y 100% personalizada para tu comercio o PyME.</p>
+        <a href="#contacto" class="btn-scroll-cta">
+          <span>Quiero mi diagnóstico de 10 min</span>
+          <span>↑</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="pymes-footer">
+    <div class="pymes-footer-inner">
+      <div>
+        <strong style="color: #eee;">Campus Ingeniería · PyMEs</strong>
+        <p style="margin: 4px 0 0; color: #777;">Automatización con Inteligencia Artificial aplicada a negocios reales.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../">Campus Estudiante</a>
+        <a href="../tools/index.html">Catálogo de Herramientas</a>
+        <a href="../#settings/estudio">Configuración</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script interactivo del formulario y redirección a WhatsApp -->
+  <script>
+    (function () {
+      "use strict";
+
+      // Configuración de contacto
+      // Se puede sobrescribir mediante window.CAMPUS_PYMES_CONFIG.WHATSAPP_PHONE en el entorno
+      // Formato: 54940634799 (código país + código área + número sin 15 ni símbolos)
+      const DEFAULT_PHONE = "54940634799";
+      const configPhone = (window.CAMPUS_PYMES_CONFIG && window.CAMPUS_PYMES_CONFIG.WHATSAPP_PHONE) || DEFAULT_PHONE;
+
+      // Elementos del DOM
+      const form = document.getElementById("pymes-form");
+      const inputNombre = document.getElementById("input-nombre-comercio");
+      const selectTarea = document.getElementById("input-tarea");
+      const boxOtraTarea = document.getElementById("box-otra-tarea");
+      const inputOtraTarea = document.getElementById("input-otra-tarea");
+      const inputWhatsapp = document.getElementById("input-whatsapp");
+      const errorNombre = document.getElementById("error-nombre");
+      const errorTarea = document.getElementById("error-tarea");
+      const errorWhatsapp = document.getElementById("error-whatsapp");
+      const redirectBox = document.getElementById("redirect-fallback");
+      const directLink = document.getElementById("whatsapp-direct-link");
+
+      // Mostrar/ocultar campo cuando se selecciona "Otra"
+      selectTarea.addEventListener("change", function () {
+        if (selectTarea.value === "Otra") {
+          boxOtraTarea.style.display = "block";
+          inputOtraTarea.focus();
+        } else {
+          boxOtraTarea.style.display = "none";
+          inputOtraTarea.value = "";
+        }
+        if (selectTarea.value) {
+          selectTarea.classList.remove("is-invalid");
+          errorTarea.classList.remove("visible");
+        }
+      });
+
+      // Limpiar errores al escribir
+      inputNombre.addEventListener("input", function () {
+        if (inputNombre.value.trim()) {
+          inputNombre.classList.remove("is-invalid");
+          errorNombre.classList.remove("visible");
+        }
+      });
+
+      inputWhatsapp.addEventListener("input", function () {
+        if (inputWhatsapp.value.trim()) {
+          inputWhatsapp.classList.remove("is-invalid");
+          errorWhatsapp.classList.remove("visible");
+        }
+      });
+
+      // Manejador del envío
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        let isValid = true;
+
+        const nombreVal = inputNombre.value.trim();
+        const tareaVal = selectTarea.value;
+        const otraTareaVal = inputOtraTarea.value.trim();
+        const whatsappVal = inputWhatsapp.value.trim();
+
+        // 1. Validar Nombre y Comercio
+        if (!nombreVal) {
+          inputNombre.classList.add("is-invalid");
+          errorNombre.classList.add("visible");
+          isValid = false;
+        } else {
+          inputNombre.classList.remove("is-invalid");
+          errorNombre.classList.remove("visible");
+        }
+
+        // 2. Validar Tarea elegida
+        if (!tareaVal) {
+          selectTarea.classList.add("is-invalid");
+          errorTarea.classList.add("visible");
+          isValid = false;
+        } else {
+          selectTarea.classList.remove("is-invalid");
+          errorTarea.classList.remove("visible");
+        }
+
+        // 3. Validar WhatsApp
+        // Debe tener al menos 6 dígitos numéricos
+        const digitsOnly = whatsappVal.replace(/[^0-9]/g, "");
+        if (!whatsappVal || digitsOnly.length < 6) {
+          inputWhatsapp.classList.add("is-invalid");
+          errorWhatsapp.classList.add("visible");
+          isValid = false;
+        } else {
+          inputWhatsapp.classList.remove("is-invalid");
+          errorWhatsapp.classList.remove("visible");
+        }
+
+        if (!isValid) {
+          // Foco en el primer campo inválido
+          const firstInvalid = form.querySelector(".is-invalid");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        // Construir la descripción de la tarea elegida
+        let tareaFinal = tareaVal;
+        if (tareaVal === "Otra" && otraTareaVal) {
+          tareaFinal = "Otra (" + otraTareaVal + ")";
+        }
+
+        // Construir el mensaje prellenado para WhatsApp
+        const mensaje =
+          "¡Hola! Quiero coordinar la entrevista de 10 minutos para automatizar mi comercio o PyME con Inteligencia Artificial.\n\n" +
+          "• Nombre y Comercio / PyME: " + nombreVal + "\n" +
+          "• Tarea que hoy más tiempo me lleva: " + tareaFinal + "\n" +
+          "• WhatsApp de contacto: " + whatsappVal + "\n\n" +
+          "¿Qué días y horarios tienen disponibles para coordinar la videollamada de diagnóstico? ¡Muchas gracias!";
+
+        // Generar la URL de WhatsApp (https://wa.me/54940634799?text=...)
+        const cleanPhone = configPhone.replace(/[^0-9X]/g, "");
+        const waUrl = "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(mensaje);
+
+        // Mostrar fallback con enlace directo por si el navegador bloquea ventanas emergentes
+        directLink.href = waUrl;
+        redirectBox.classList.add("active");
+
+        // Intentar redirigir directamente
+        try {
+          window.location.href = waUrl;
+        } catch (err) {
+          console.warn("No se pudo redirigir automáticamente, se muestra enlace alternativo:", err);
+        }
+      });
+
+      // Exportar ayudante para pruebas unitarias si corre bajo Node/test environment
+      if (typeof module !== "undefined" && module.exports) {
+        module.exports = {
+          DEFAULT_PHONE: DEFAULT_PHONE,
+          buildMessage: function (data) {
+            const tareaDesc = data.tarea === "Otra" && data.otraTarea ? "Otra (" + data.otraTarea + ")" : data.tarea;
+            return (
+              "¡Hola! Quiero coordinar la entrevista de 10 minutos para automatizar mi comercio o PyME con Inteligencia Artificial.\n\n" +
+              "• Nombre y Comercio / PyME: " + data.nombreComercio + "\n" +
+              "• Tarea que hoy más tiempo me lleva: " + tareaDesc + "\n" +
+              "• WhatsApp de contacto: " + data.whatsapp + "\n\n" +
+              "¿Qué días y horarios tienen disponibles para coordinar la videollamada de diagnóstico? ¡Muchas gracias!"
+            );
+          },
+          buildWhatsAppUrl: function (phone, data) {
+            const clean = (phone || DEFAULT_PHONE).replace(/[^0-9X]/g, "");
+            return "https://wa.me/" + clean + "?text=" + encodeURIComponent(this.buildMessage(data));
+          }
+        };
+      }
+    })();
+  </script>
+</body>
+</html>
