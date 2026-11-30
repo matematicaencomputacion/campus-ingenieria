@@ -322,7 +322,151 @@
       gap: 6px;
     }
 
-    /* Estado de éxito / redirección */
+    /* Tarjeta de Confirmación de Lead */
+    .confirmation-card {
+      display: none;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: left;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .confirmation-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #166534;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .confirmation-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #14532d;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .confirmation-desc {
+      font-size: 0.95rem;
+      color: #166534;
+      margin: 0 0 18px;
+      line-height: 1.5;
+    }
+
+    .confirmation-summary {
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .confirmation-summary h4 {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #166534;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .summary-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    @media (min-width: 600px) {
+      .summary-list li {
+        flex-direction: row;
+        gap: 6px;
+      }
+    }
+
+    .summary-list strong {
+      color: #374151;
+      font-weight: 600;
+      min-width: 170px;
+    }
+
+    .confirmation-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .btn-whatsapp-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25d366;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 14px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.28);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-whatsapp-secondary:hover {
+      background: #20bd5a;
+      transform: translateY(-1px);
+    }
+
+    .btn-whatsapp-secondary svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .btn-link-edit {
+      background: transparent;
+      border: none;
+      color: #166534;
+      font-size: 0.88rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .btn-link-edit:hover {
+      color: #14532d;
+    }
+
+    /* Estado de éxito / redirección previa */
     .redirect-feedback {
       display: none;
       background: #f0fdf4;
@@ -663,28 +807,45 @@
           <div class="pymes-card">
             <div class="form-header">
               <h2>Coordiná tu entrevista de 10 minutos</h2>
-              <p>Completá estos 3 datos y abrimos WhatsApp con tu mensaje prellenado listo para enviar.</p>
+              <p>Completá estos datos y nuestro equipo te contactará en la franja horaria que elijas.</p>
             </div>
 
             <form id="pymes-form" class="pymes-form" novalidate>
-              <!-- Campo 1: Nombre y nombre del comercio / PyME -->
+              <!-- Campo 1: Nombre y apellido -->
               <div class="form-field">
-                <label for="input-nombre-comercio">
-                  Nombre y nombre del comercio / PyME <span class="req">*</span>
+                <label for="input-nombre">
+                  Nombre y apellido <span class="req">*</span>
                 </label>
                 <input
                   type="text"
-                  id="input-nombre-comercio"
-                  name="nombreComercio"
+                  id="input-nombre"
+                  name="nombre"
                   class="form-input"
-                  placeholder="Ej: Marcelo Gómez - Ferretería Rivadavia"
+                  placeholder="Ej: Marcelo Gómez"
                   required
                   autocomplete="name"
                 />
-                <span class="field-error" id="error-nombre">Por favor ingresá tu nombre y el de tu comercio o PyME.</span>
+                <span class="field-error" id="error-nombre">Por favor ingresá tu nombre y apellido.</span>
               </div>
 
-              <!-- Campo 2: Selector de Tarea -->
+              <!-- Campo 2: Nombre del comercio / PyME y rubro -->
+              <div class="form-field">
+                <label for="input-comercio">
+                  Nombre del comercio / PyME y rubro <span class="req">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="input-comercio"
+                  name="comercio"
+                  class="form-input"
+                  placeholder="Ej: Ferretería Rivadavia - Ferretería y herramientas"
+                  required
+                  autocomplete="organization"
+                />
+                <span class="field-error" id="error-comercio">Por favor ingresá el nombre de tu comercio o PyME y su rubro.</span>
+              </div>
+
+              <!-- Campo 3: Selector de Tarea -->
               <div class="form-field">
                 <label for="input-tarea">
                   Tarea que hoy te lleva más horas <span class="req">*</span>
@@ -704,7 +865,7 @@
                 <!-- Campo condicional para "Otra" -->
                 <div id="box-otra-tarea" class="otra-tarea-box" style="display: none;">
                   <label for="input-otra-tarea" style="font-size:0.85rem;color:var(--muted);display:block;margin-bottom:4px;">
-                    ¿Cuál es esa tarea que querés automatizar?
+                    ¿Cuál es esa tarea que querés automatizar? <span class="req">*</span>
                   </label>
                   <input
                     type="text"
@@ -713,10 +874,11 @@
                     class="form-input"
                     placeholder="Ej. Carga de pedidos de proveedores por mail"
                   />
+                  <span class="field-error" id="error-otra-tarea">Por favor especificá cuál es la tarea.</span>
                 </div>
               </div>
 
-              <!-- Campo 3: WhatsApp de contacto -->
+              <!-- Campo 4: WhatsApp de contacto -->
               <div class="form-field">
                 <label for="input-whatsapp">
                   WhatsApp de contacto <span class="req">*</span>
@@ -726,20 +888,36 @@
                   id="input-whatsapp"
                   name="whatsapp"
                   class="form-input"
-                  placeholder="Ej: 11 3456-7890 o +54 9 11 3456-7890"
+                  placeholder="Ej: 11 3191-5953 o +54 9 11 3191-5953"
                   required
                   autocomplete="tel"
                 />
-                <span class="field-hint">Te contactaremos por este medio para coordinar el día y horario que prefieras.</span>
+                <span class="field-hint">Te contactaremos por este medio en la franja horaria elegida.</span>
                 <span class="field-error" id="error-whatsapp">Ingresá un número de WhatsApp válido para que podamos contactarte.</span>
               </div>
 
-              <!-- Botón de Envío / Redirección a WhatsApp -->
+              <!-- Campo 5: Franja horaria preferida -->
+              <div class="form-field">
+                <label for="input-franja">
+                  Franja horaria preferida para contactarlo <span class="req">*</span>
+                </label>
+                <div class="select-wrap">
+                  <select id="input-franja" name="franja" class="form-input" required>
+                    <option value="" disabled selected>Seleccioná tu franja horaria preferida...</option>
+                    <option value="Mañana 9-13 hs">Mañana 9-13 hs</option>
+                    <option value="Tarde 14-19 hs">Tarde 14-19 hs</option>
+                    <option value="Indistinto">Indistinto</option>
+                  </select>
+                </div>
+                <span class="field-error" id="error-franja">Por favor seleccioná una franja horaria preferida.</span>
+              </div>
+
+              <!-- Botón de Envío -->
               <button type="submit" id="btn-submit" class="btn-whatsapp-submit">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.33 7.34 9.09 7.41 8.89 7.63C8.69 7.85 8.13 8.37 8.13 9.43C8.13 10.49 8.9 11.51 9.01 11.66C9.12 11.81 10.5 13.93 12.63 14.85C13.13 15.07 13.53 15.21 13.84 15.31C14.36 15.48 14.83 15.45 15.2 15.4C15.62 15.34 16.48 14.88 16.66 14.37C16.84 13.86 16.84 13.42 16.79 13.33C16.73 13.24 16.58 13.19 16.36 13.08C16.14 12.97 15.06 12.44 14.86 12.37C14.66 12.3 14.51 12.26 14.36 12.48C14.21 12.7 13.79 13.22 13.66 13.37C13.54 13.51 13.41 13.53 13.19 13.42C12.97 13.31 12.04 12.98 10.94 12C10.08 11.24 9.5 10.3 9.39 10.08C9.28 9.86 9.38 9.74 9.49 9.63C9.59 9.53 9.71 9.37 9.83 9.24C9.94 9.11 9.98 9.02 10.05 8.87C10.13 8.73 10.09 8.6 10.03 8.49C9.98 8.38 9.53 7.28 9.53 7.34Z" />
                 </svg>
-                <span>Coordinar entrevista de 10 min por WhatsApp</span>
+                <span>Solicitar entrevista de diagnóstico (10 min)</span>
               </button>
 
               <div class="form-security-note">
@@ -755,6 +933,34 @@
                 </a>
               </div>
             </form>
+
+            <!-- Tarjeta de Confirmación de Lead -->
+            <div id="confirmation-card" class="confirmation-card" style="display: none;" role="status">
+              <div class="confirmation-badge">✓ Solicitud confirmada</div>
+              <h3 class="confirmation-title">¡Listo! Recibimos tus datos. Te contactamos por WhatsApp en la franja horaria que elegiste</h3>
+              <p class="confirmation-desc">Un docente especializado revisará la tarea que querés automatizar y te escribirá para coordinar la entrevista de 10 minutos.</p>
+
+              <div class="confirmation-summary">
+                <h4>Resumen de lo que completaste:</h4>
+                <ul class="summary-list">
+                  <li><strong>Nombre y apellido:</strong> <span id="summary-nombre"></span></li>
+                  <li><strong>Comercio / PyME y rubro:</strong> <span id="summary-comercio"></span></li>
+                  <li><strong>Tarea que más horas te lleva:</strong> <span id="summary-tarea"></span></li>
+                  <li><strong>WhatsApp de contacto:</strong> <span id="summary-whatsapp"></span></li>
+                  <li><strong>Franja horaria preferida:</strong> <span id="summary-franja"></span></li>
+                </ul>
+              </div>
+
+              <div class="confirmation-actions">
+                <a id="whatsapp-instant-link" href="#" class="btn-whatsapp-secondary" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.53 7.34C9.33 7.34 9.09 7.41 8.89 7.63C8.69 7.85 8.13 8.37 8.13 9.43C8.13 10.49 8.9 11.51 9.01 11.66C9.12 11.81 10.5 13.93 12.63 14.85C13.13 15.07 13.53 15.21 13.84 15.31C14.36 15.48 14.83 15.45 15.2 15.4C15.62 15.34 16.48 14.88 16.66 14.37C16.84 13.86 16.84 13.42 16.79 13.33C16.73 13.24 16.58 13.19 16.36 13.08C16.14 12.97 15.06 12.44 14.86 12.37C14.66 12.3 14.51 12.26 14.36 12.48C14.21 12.7 13.79 13.22 13.66 13.37C13.54 13.51 13.41 13.53 13.19 13.42C12.97 13.31 12.04 12.98 10.94 12C10.08 11.24 9.5 10.3 9.39 10.08C9.28 9.86 9.38 9.74 9.49 9.63C9.59 9.53 9.71 9.37 9.83 9.24C9.94 9.11 9.98 9.02 10.05 8.87C10.13 8.73 10.09 8.6 10.03 8.49C9.98 8.38 9.53 7.28 9.53 7.34Z" />
+                  </svg>
+                  <span>Abrir WhatsApp ahora con estos datos (opcional)</span>
+                </a>
+                <button type="button" id="btn-nuevo-envio" class="btn-link-edit">Modificar datos o enviar otra consulta</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -881,7 +1087,7 @@
     </div>
   </footer>
 
-  <!-- Script interactivo del formulario y redirección a WhatsApp -->
+  <!-- Script interactivo del formulario y confirmación de leads -->
   <script>
     (function () {
       "use strict";
@@ -894,145 +1100,260 @@
 
       // Elementos del DOM
       const form = document.getElementById("pymes-form");
-      const inputNombre = document.getElementById("input-nombre-comercio");
+      const inputNombre = document.getElementById("input-nombre") || document.getElementById("input-nombre-comercio");
+      const inputComercio = document.getElementById("input-comercio");
       const selectTarea = document.getElementById("input-tarea");
       const boxOtraTarea = document.getElementById("box-otra-tarea");
       const inputOtraTarea = document.getElementById("input-otra-tarea");
       const inputWhatsapp = document.getElementById("input-whatsapp");
+      const selectFranja = document.getElementById("input-franja");
+
       const errorNombre = document.getElementById("error-nombre");
+      const errorComercio = document.getElementById("error-comercio");
       const errorTarea = document.getElementById("error-tarea");
+      const errorOtraTarea = document.getElementById("error-otra-tarea");
       const errorWhatsapp = document.getElementById("error-whatsapp");
-      const redirectBox = document.getElementById("redirect-fallback");
-      const directLink = document.getElementById("whatsapp-direct-link");
+      const errorFranja = document.getElementById("error-franja");
+
+      const confirmationCard = document.getElementById("confirmation-card");
+      const summaryNombre = document.getElementById("summary-nombre");
+      const summaryComercio = document.getElementById("summary-comercio");
+      const summaryTarea = document.getElementById("summary-tarea");
+      const summaryWhatsapp = document.getElementById("summary-whatsapp");
+      const summaryFranja = document.getElementById("summary-franja");
+      const whatsappInstantLink = document.getElementById("whatsapp-instant-link");
+      const btnNuevoEnvio = document.getElementById("btn-nuevo-envio");
+
+      // Ayudantes de mensajes y URLs
+      function buildMessage(data) {
+        const nombre = data.nombre || data.nombreComercio || "";
+        const comercio = data.comercio || "";
+        const tareaDesc = (data.tarea === "Otra" && data.otraTarea) ? "Otra (" + data.otraTarea + ")" : (data.tareaFinal || data.tarea || "");
+        const wa = data.whatsapp || "";
+        const franja = data.franja || "Indistinto";
+
+        let msg = "¡Hola! Quiero coordinar la entrevista de 10 minutos para automatizar mi comercio o PyME con Inteligencia Artificial.\n\n";
+        msg += "• Nombre y apellido: " + nombre + "\n";
+        if (comercio) msg += "• Comercio / PyME y rubro: " + comercio + "\n";
+        msg += "• Tarea que hoy más tiempo me lleva: " + tareaDesc + "\n";
+        msg += "• WhatsApp de contacto: " + wa + "\n";
+        msg += "• Franja horaria preferida: " + franja + "\n\n";
+        msg += "¿Qué días y horarios tienen disponibles para coordinar la videollamada de diagnóstico? ¡Muchas gracias!";
+        return msg;
+      }
+
+      function buildWhatsAppUrl(phone, data) {
+        const clean = (phone || DEFAULT_PHONE).replace(/[^0-9X]/g, "");
+        return "https://wa.me/" + clean + "?text=" + encodeURIComponent(buildMessage(data));
+      }
 
       // Mostrar/ocultar campo cuando se selecciona "Otra"
-      selectTarea.addEventListener("change", function () {
-        if (selectTarea.value === "Otra") {
-          boxOtraTarea.style.display = "block";
-          inputOtraTarea.focus();
-        } else {
-          boxOtraTarea.style.display = "none";
-          inputOtraTarea.value = "";
-        }
-        if (selectTarea.value) {
-          selectTarea.classList.remove("is-invalid");
-          errorTarea.classList.remove("visible");
-        }
-      });
+      if (selectTarea) {
+        selectTarea.addEventListener("change", function () {
+          if (selectTarea.value === "Otra") {
+            if (boxOtraTarea) {
+              boxOtraTarea.style.display = "block";
+              if (inputOtraTarea) inputOtraTarea.focus();
+            }
+          } else {
+            if (boxOtraTarea) {
+              boxOtraTarea.style.display = "none";
+              if (inputOtraTarea) {
+                inputOtraTarea.value = "";
+                inputOtraTarea.classList.remove("is-invalid");
+              }
+              if (errorOtraTarea) errorOtraTarea.classList.remove("visible");
+            }
+          }
+          if (selectTarea.value) {
+            selectTarea.classList.remove("is-invalid");
+            if (errorTarea) errorTarea.classList.remove("visible");
+          }
+        });
+      }
 
-      // Limpiar errores al escribir
-      inputNombre.addEventListener("input", function () {
-        if (inputNombre.value.trim()) {
-          inputNombre.classList.remove("is-invalid");
-          errorNombre.classList.remove("visible");
-        }
-      });
+      // Limpiar errores inline al escribir o seleccionar
+      function clearError(inputEl, errorEl) {
+        if (!inputEl) return;
+        inputEl.addEventListener("input", function () {
+          if (inputEl.value.trim()) {
+            inputEl.classList.remove("is-invalid");
+            if (errorEl) errorEl.classList.remove("visible");
+          }
+        });
+        inputEl.addEventListener("change", function () {
+          if (inputEl.value.trim()) {
+            inputEl.classList.remove("is-invalid");
+            if (errorEl) errorEl.classList.remove("visible");
+          }
+        });
+      }
 
-      inputWhatsapp.addEventListener("input", function () {
-        if (inputWhatsapp.value.trim()) {
-          inputWhatsapp.classList.remove("is-invalid");
-          errorWhatsapp.classList.remove("visible");
-        }
-      });
+      clearError(inputNombre, errorNombre);
+      clearError(inputComercio, errorComercio);
+      clearError(inputOtraTarea, errorOtraTarea);
+      clearError(inputWhatsapp, errorWhatsapp);
+      clearError(selectFranja, errorFranja);
 
       // Manejador del envío
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
 
-        let isValid = true;
+          let isValid = true;
 
-        const nombreVal = inputNombre.value.trim();
-        const tareaVal = selectTarea.value;
-        const otraTareaVal = inputOtraTarea.value.trim();
-        const whatsappVal = inputWhatsapp.value.trim();
+          const nombreVal = inputNombre ? inputNombre.value.trim() : "";
+          const comercioVal = inputComercio ? inputComercio.value.trim() : "";
+          const tareaVal = selectTarea ? selectTarea.value : "";
+          const otraTareaVal = inputOtraTarea ? inputOtraTarea.value.trim() : "";
+          const whatsappVal = inputWhatsapp ? inputWhatsapp.value.trim() : "";
+          const franjaVal = selectFranja ? selectFranja.value : "";
 
-        // 1. Validar Nombre y Comercio
-        if (!nombreVal) {
-          inputNombre.classList.add("is-invalid");
-          errorNombre.classList.add("visible");
-          isValid = false;
-        } else {
-          inputNombre.classList.remove("is-invalid");
-          errorNombre.classList.remove("visible");
-        }
+          // 1. Validar Nombre y apellido
+          if (!nombreVal) {
+            if (inputNombre) inputNombre.classList.add("is-invalid");
+            if (errorNombre) errorNombre.classList.add("visible");
+            isValid = false;
+          } else {
+            if (inputNombre) inputNombre.classList.remove("is-invalid");
+            if (errorNombre) errorNombre.classList.remove("visible");
+          }
 
-        // 2. Validar Tarea elegida
-        if (!tareaVal) {
-          selectTarea.classList.add("is-invalid");
-          errorTarea.classList.add("visible");
-          isValid = false;
-        } else {
-          selectTarea.classList.remove("is-invalid");
-          errorTarea.classList.remove("visible");
-        }
+          // 2. Validar Comercio y rubro
+          if (inputComercio) {
+            if (!comercioVal) {
+              inputComercio.classList.add("is-invalid");
+              if (errorComercio) errorComercio.classList.add("visible");
+              isValid = false;
+            } else {
+              inputComercio.classList.remove("is-invalid");
+              if (errorComercio) errorComercio.classList.remove("visible");
+            }
+          }
 
-        // 3. Validar WhatsApp
-        // Debe tener al menos 6 dígitos numéricos
-        const digitsOnly = whatsappVal.replace(/[^0-9]/g, "");
-        if (!whatsappVal || digitsOnly.length < 6) {
-          inputWhatsapp.classList.add("is-invalid");
-          errorWhatsapp.classList.add("visible");
-          isValid = false;
-        } else {
-          inputWhatsapp.classList.remove("is-invalid");
-          errorWhatsapp.classList.remove("visible");
-        }
+          // 3. Validar Tarea elegida
+          if (!tareaVal) {
+            if (selectTarea) selectTarea.classList.add("is-invalid");
+            if (errorTarea) errorTarea.classList.add("visible");
+            isValid = false;
+          } else {
+            if (selectTarea) selectTarea.classList.remove("is-invalid");
+            if (errorTarea) errorTarea.classList.remove("visible");
+          }
 
-        if (!isValid) {
-          // Foco en el primer campo inválido
-          const firstInvalid = form.querySelector(".is-invalid");
-          if (firstInvalid) firstInvalid.focus();
-          return;
-        }
+          // Validar campo Otra si aplica
+          if (tareaVal === "Otra" && !otraTareaVal) {
+            if (inputOtraTarea) inputOtraTarea.classList.add("is-invalid");
+            if (errorOtraTarea) errorOtraTarea.classList.add("visible");
+            isValid = false;
+          } else if (inputOtraTarea) {
+            inputOtraTarea.classList.remove("is-invalid");
+            if (errorOtraTarea) errorOtraTarea.classList.remove("visible");
+          }
 
-        // Construir la descripción de la tarea elegida
-        let tareaFinal = tareaVal;
-        if (tareaVal === "Otra" && otraTareaVal) {
-          tareaFinal = "Otra (" + otraTareaVal + ")";
-        }
+          // 4. Validar WhatsApp (al menos 6 dígitos numéricos)
+          const digitsOnly = whatsappVal.replace(/[^0-9]/g, "");
+          if (!whatsappVal || digitsOnly.length < 6) {
+            if (inputWhatsapp) inputWhatsapp.classList.add("is-invalid");
+            if (errorWhatsapp) errorWhatsapp.classList.add("visible");
+            isValid = false;
+          } else {
+            if (inputWhatsapp) inputWhatsapp.classList.remove("is-invalid");
+            if (errorWhatsapp) errorWhatsapp.classList.remove("visible");
+          }
 
-        // Construir el mensaje prellenado para WhatsApp
-        const mensaje =
-          "¡Hola! Quiero coordinar la entrevista de 10 minutos para automatizar mi comercio o PyME con Inteligencia Artificial.\n\n" +
-          "• Nombre y Comercio / PyME: " + nombreVal + "\n" +
-          "• Tarea que hoy más tiempo me lleva: " + tareaFinal + "\n" +
-          "• WhatsApp de contacto: " + whatsappVal + "\n\n" +
-          "¿Qué días y horarios tienen disponibles para coordinar la videollamada de diagnóstico? ¡Muchas gracias!";
+          // 5. Validar Franja Horaria
+          if (selectFranja) {
+            if (!franjaVal) {
+              selectFranja.classList.add("is-invalid");
+              if (errorFranja) errorFranja.classList.add("visible");
+              isValid = false;
+            } else {
+              selectFranja.classList.remove("is-invalid");
+              if (errorFranja) errorFranja.classList.remove("visible");
+            }
+          }
 
-        // Generar la URL de WhatsApp (https://wa.me/5491131915953?text=...)
-        const cleanPhone = configPhone.replace(/[^0-9X]/g, "");
-        const waUrl = "https://wa.me/" + cleanPhone + "?text=" + encodeURIComponent(mensaje);
+          if (!isValid) {
+            const firstInvalid = form.querySelector(".is-invalid");
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
 
-        // Mostrar fallback con enlace directo por si el navegador bloquea ventanas emergentes
-        directLink.href = waUrl;
-        redirectBox.classList.add("active");
+          // Construir descripción de la tarea elegida
+          const tareaFinal = (tareaVal === "Otra" && otraTareaVal) ? "Otra (" + otraTareaVal + ")" : tareaVal;
 
-        // Intentar redirigir directamente
-        try {
-          window.location.href = waUrl;
-        } catch (err) {
-          console.warn("No se pudo redirigir automáticamente, se muestra enlace alternativo:", err);
-        }
-      });
+          const leadData = {
+            nombre: nombreVal,
+            nombreComercio: comercioVal ? (nombreVal + " - " + comercioVal) : nombreVal,
+            comercio: comercioVal,
+            tarea: tareaVal,
+            otraTarea: otraTareaVal,
+            tareaFinal: tareaFinal,
+            whatsapp: whatsappVal,
+            franja: franjaVal || "Indistinto",
+            timestamp: new Date().toISOString()
+          };
+
+          // 1. Guardar respaldo en localStorage
+          try {
+            const storageKey = "campus_pymes_leads";
+            const existingLeads = JSON.parse(localStorage.getItem(storageKey) || "[]");
+            existingLeads.push(leadData);
+            localStorage.setItem(storageKey, JSON.stringify(existingLeads));
+          } catch (err) {
+            console.warn("No se pudo acceder a localStorage:", err);
+          }
+
+          // 2. Disparar envío al backend
+          try {
+            fetch("/api/pymes/lead", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(leadData)
+            }).catch(function (err) {
+              console.log("Envío de lead en background:", err);
+            });
+          } catch (err) {
+            // Silently continue
+          }
+
+          // 3. Llenar la tarjeta de confirmación
+          if (summaryNombre) summaryNombre.textContent = nombreVal;
+          if (summaryComercio) summaryComercio.textContent = comercioVal || "No especificado";
+          if (summaryTarea) summaryTarea.textContent = tareaFinal;
+          if (summaryWhatsapp) summaryWhatsapp.textContent = whatsappVal;
+          if (summaryFranja) summaryFranja.textContent = franjaVal || "Indistinto";
+
+          // 4. Preparar URL de WhatsApp prellenada
+          const waUrl = buildWhatsAppUrl(configPhone, leadData);
+          if (whatsappInstantLink) whatsappInstantLink.href = waUrl;
+
+          // 5. Mostrar confirmación inmediatamente en la misma página
+          form.style.display = "none";
+          if (confirmationCard) {
+            confirmationCard.style.display = "block";
+            try {
+              confirmationCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } catch (_) {}
+          }
+        });
+      }
+
+      // Volver a mostrar el formulario si desea modificar datos
+      if (btnNuevoEnvio) {
+        btnNuevoEnvio.addEventListener("click", function () {
+          if (confirmationCard) confirmationCard.style.display = "none";
+          if (form) form.style.display = "block";
+        });
+      }
 
       // Exportar ayudante para pruebas unitarias si corre bajo Node/test environment
       if (typeof module !== "undefined" && module.exports) {
         module.exports = {
           DEFAULT_PHONE: DEFAULT_PHONE,
-          buildMessage: function (data) {
-            const tareaDesc = data.tarea === "Otra" && data.otraTarea ? "Otra (" + data.otraTarea + ")" : data.tarea;
-            return (
-              "¡Hola! Quiero coordinar la entrevista de 10 minutos para automatizar mi comercio o PyME con Inteligencia Artificial.\n\n" +
-              "• Nombre y Comercio / PyME: " + data.nombreComercio + "\n" +
-              "• Tarea que hoy más tiempo me lleva: " + tareaDesc + "\n" +
-              "• WhatsApp de contacto: " + data.whatsapp + "\n\n" +
-              "¿Qué días y horarios tienen disponibles para coordinar la videollamada de diagnóstico? ¡Muchas gracias!"
-            );
-          },
-          buildWhatsAppUrl: function (phone, data) {
-            const clean = (phone || DEFAULT_PHONE).replace(/[^0-9X]/g, "");
-            return "https://wa.me/" + clean + "?text=" + encodeURIComponent(this.buildMessage(data));
-          }
+          buildMessage: buildMessage,
+          buildWhatsAppUrl: buildWhatsAppUrl
         };
       }
     })();

@@ -6,6 +6,16 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+test('index.html: contiene acceso visible destacado a "Comercios y PyMEs"', () => {
+  const indexPath = path.join(ROOT, 'index.html');
+  assert.ok(fs.existsSync(indexPath), 'Existe index.html');
+  const html = fs.readFileSync(indexPath, 'utf-8');
+
+  assert.match(html, /Comercios y PyMEs/i, 'Contiene texto del botón "Comercios y PyMEs"');
+  assert.match(html, /href=["']pymes\/["']/i, 'Enlaza directamente a pymes/');
+  assert.match(html, /pymes-banner/i, 'Usa componente de franja/navegación destacada');
+});
+
 test('pymes/index.html: archivo existe con DOCTYPE y meta viewport para mobile-first', () => {
   const pymesPath = path.join(ROOT, 'pymes', 'index.html');
   assert.ok(fs.existsSync(pymesPath), 'Existe el archivo pymes/index.html');
@@ -28,15 +38,19 @@ test('pymes/index.html: Hero con título y subtítulo exactos requeridos', () =>
   assert.ok(html.includes(requiredSubtitle), `Hero contiene el subtítulo exacto: "${requiredSubtitle}"`);
 });
 
-test('pymes/index.html: Formulario interactivo con los 3 campos obligatorios y opciones requeridas', () => {
+test('pymes/index.html: Formulario interactivo con los 5 campos obligatorios y opciones requeridas', () => {
   const pymesPath = path.join(ROOT, 'pymes', 'index.html');
   const html = fs.readFileSync(pymesPath, 'utf-8');
 
-  // Campo 1: Nombre y nombre del comercio / PyME
-  assert.match(html, /name=["']nombreComercio["']/i, 'Contiene campo nombreComercio');
-  assert.match(html, /Nombre y nombre del comercio \/ PyME/i, 'Label del campo 1 presente');
+  // Campo a: Nombre y apellido
+  assert.match(html, /name=["']nombre["']/i, 'Contiene campo nombre');
+  assert.match(html, /Nombre y apellido/i, 'Label del campo nombre presente');
 
-  // Campo 2: Selector de tareas con todas las opciones pedidas
+  // Campo b: Nombre del comercio / PyME y rubro
+  assert.match(html, /name=["']comercio["']/i, 'Contiene campo comercio');
+  assert.match(html, /Nombre del comercio \/ PyME y rubro/i, 'Label de comercio y rubro presente');
+
+  // Campo c: Selector de tareas con todas las opciones pedidas
   assert.match(html, /name=["']tarea["']/i, 'Contiene selector tarea');
   assert.match(html, /Tarea que hoy te lleva más horas/i, 'Label del selector de tarea presente');
   assert.ok(html.includes('Atención de consultas'), 'Opción "Atención de consultas" presente');
@@ -45,13 +59,28 @@ test('pymes/index.html: Formulario interactivo con los 3 campos obligatorios y o
   assert.ok(html.includes('Publicaciones y redes'), 'Opción "Publicaciones y redes" presente');
   assert.ok(html.includes('Otra'), 'Opción "Otra" presente');
 
-  // Campo 3: WhatsApp de contacto
+  // Campo d: WhatsApp de contacto
   assert.match(html, /name=["']whatsapp["']/i, 'Contiene campo whatsapp');
-  assert.match(html, /WhatsApp de contacto/i, 'Label del campo 3 presente');
+  assert.match(html, /WhatsApp de contacto/i, 'Label del campo whatsapp presente');
+
+  // Campo e: Franja horaria preferida para contactarlo
+  assert.match(html, /name=["']franja["']/i, 'Contiene selector de franja');
+  assert.match(html, /Franja horaria preferida/i, 'Label de franja presente');
+  assert.ok(html.includes('Mañana 9-13 hs'), 'Opción Mañana 9-13 hs presente');
+  assert.ok(html.includes('Tarde 14-19 hs'), 'Opción Tarde 14-19 hs presente');
+  assert.ok(html.includes('Indistinto'), 'Opción Indistinto presente');
 
   // Botón de envío
   assert.match(html, /type=["']submit["']/i, 'Tiene botón submit');
-  assert.match(html, /Coordinar entrevista de 10 min por WhatsApp/i, 'Texto de acción claro');
+  assert.match(html, /Solicitar entrevista de diagnóstico \(10 min\)/i, 'Texto de acción de envío');
+
+  // Tarjeta de confirmación
+  assert.match(html, /id=["']confirmation-card["']/i, 'Tiene tarjeta de confirmación');
+  assert.ok(
+    html.includes('¡Listo! Recibimos tus datos. Te contactamos por WhatsApp en la franja horaria que elegiste'),
+    'Título de confirmación exacto'
+  );
+  assert.match(html, /id=["']whatsapp-instant-link["']/i, 'Botón secundario para WhatsApp');
 });
 
 test('pymes/index.html: Sección "Cómo funciona el entrenamiento" con los 3 pasos exactos', () => {
@@ -79,7 +108,7 @@ test('pymes/index.html: Sección "Cómo funciona el entrenamiento" con los 3 pas
   );
 });
 
-test('pymes/index.html: Generador de URL y mensaje de WhatsApp con número oficial configurado', () => {
+test('pymes/index.html: Generador de URL y mensaje de WhatsApp con número oficial y datos prellenados', () => {
   const pymesPath = path.join(ROOT, 'pymes', 'index.html');
   const html = fs.readFileSync(pymesPath, 'utf-8');
 
@@ -87,28 +116,36 @@ test('pymes/index.html: Generador de URL y mensaje de WhatsApp con número ofici
   assert.ok(html.includes('5491131915953'), 'Número 5491131915953 configurado para WhatsApp');
   assert.ok(html.includes('https://wa.me/'), 'Redirige a wa.me');
 
-  // Prueba de formato de mensaje
+  // Prueba de formato de mensaje con todos los campos
   const testData = {
-    nombreComercio: 'Ana Pérez - Kiosco Los Amigos',
+    nombre: 'Ana Pérez',
+    comercio: 'Kiosco Los Amigos - Kiosco y librería',
     tarea: 'Atención de consultas',
-    whatsapp: '1145678910',
+    whatsapp: '11 3191-5953',
+    franja: 'Mañana 9-13 hs',
   };
 
-  const expectedSnippet = encodeURIComponent('Ana Pérez - Kiosco Los Amigos');
+  const expectedSnippet = encodeURIComponent('Ana Pérez');
+  const expectedComercioSnippet = encodeURIComponent('Kiosco Los Amigos - Kiosco y librería');
   const expectedTaskSnippet = encodeURIComponent('Atención de consultas');
-  const expectedWa = encodeURIComponent('1145678910');
+  const expectedWa = encodeURIComponent('11 3191-5953');
+  const expectedFranja = encodeURIComponent('Mañana 9-13 hs');
 
   const waUrl = `https://wa.me/5491131915953?text=${encodeURIComponent(
     `¡Hola! Quiero coordinar la entrevista de 10 minutos para automatizar mi comercio o PyME con Inteligencia Artificial.\n\n` +
-    `• Nombre y Comercio / PyME: ${testData.nombreComercio}\n` +
+    `• Nombre y apellido: ${testData.nombre}\n` +
+    `• Comercio / PyME y rubro: ${testData.comercio}\n` +
     `• Tarea que hoy más tiempo me lleva: ${testData.tarea}\n` +
-    `• WhatsApp de contacto: ${testData.whatsapp}\n\n` +
+    `• WhatsApp de contacto: ${testData.whatsapp}\n` +
+    `• Franja horaria preferida: ${testData.franja}\n\n` +
     `¿Qué días y horarios tienen disponibles para coordinar la videollamada de diagnóstico? ¡Muchas gracias!`
   )}`;
 
   assert.ok(waUrl.includes(expectedSnippet));
+  assert.ok(waUrl.includes(expectedComercioSnippet));
   assert.ok(waUrl.includes(expectedTaskSnippet));
   assert.ok(waUrl.includes(expectedWa));
+  assert.ok(waUrl.includes(expectedFranja));
 });
 
 test('pymes/index.html: Es accesible públicamente sin requerir login', () => {
@@ -127,8 +164,9 @@ test('pymes.html existe en la raíz como ruta directa alternativa', () => {
   assert.ok(html.includes('Automatizá tareas repetitivas de tu comercio o PyME con Inteligencia Artificial'));
 });
 
-test('app.js: reconoce hash #/pymes sin redirigir al login', () => {
+test('app.js: reconoce hash #/pymes sin redirigir al login y ofrece enlaces a pymes', () => {
   const appPath = path.join(ROOT, 'app.js');
   const appCode = fs.readFileSync(appPath, 'utf-8');
   assert.match(appCode, /parts\[0\]\s*===\s*["']pymes["']/, 'app.js maneja la ruta pymes');
+  assert.match(appCode, /Comercios y PyMEs/, 'app.js enlaza a Comercios y PyMEs');
 });
