@@ -152,7 +152,7 @@ test('/pymes/ genera la URL de WhatsApp correcta y activa redirección al enviar
   ]);
 
   const targetUrl = request.url();
-  assert.ok(targetUrl.startsWith('https://wa.me/54940634799?text='), 'Enlace a wa.me con número 54940634799');
+  assert.ok(targetUrl.startsWith('https://wa.me/5491131915953?text='), 'Enlace a wa.me con número 5491131915953');
   assert.ok(targetUrl.includes(encodeURIComponent('Gonzalo R. - Pinturería Central')), 'Mensaje incluye nombre y comercio');
   assert.ok(targetUrl.includes(encodeURIComponent('Facturación')), 'Mensaje incluye la tarea seleccionada');
   assert.ok(targetUrl.includes(encodeURIComponent('11 9876-5432')), 'Mensaje incluye el WhatsApp de contacto');
